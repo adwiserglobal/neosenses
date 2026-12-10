@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { createAdminClient } from "@/lib/supabase/server";
 import { exigirPapel } from "@/lib/actions/auth";
-import { normalizarDestaquesHome, type FaixaDestaqueHome } from "@/lib/home-destaques";
+import { destinoDestaqueValido, normalizarDestaquesHome, type FaixaDestaqueHome } from "@/lib/home-destaques";
 
 const BUCKET = "experience-images";
 const CHAVES = new Set(["maria", "egito", "tailandia"]);
@@ -16,6 +16,9 @@ export async function salvarDestaquesHome(faixas: FaixaDestaqueHome[]) {
   const limpas = normalizarDestaquesHome(faixas);
   if (limpas.some((f) => !f.titulo.trim() || !f.texto.trim())) {
     return { success: false, error: "Preencha o título e o texto dos três destaques." };
+  }
+  if (faixas.some((f) => !destinoDestaqueValido(f.destino))) {
+    return { success: false, error: "Informe um endereço interno válido ou uma URL completa começando com http:// ou https://." };
   }
   const admin = createAdminClient();
   const { error } = await admin.from("settings").upsert({
