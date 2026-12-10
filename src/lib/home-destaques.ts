@@ -30,6 +30,18 @@ export const DESTAQUES_HOME_PADRAO: FaixaDestaqueHome[] = [
   },
 ];
 
+export function destinoDestaqueValido(valor: unknown): valor is string {
+  if (typeof valor !== "string" || !valor.trim() || valor.length > 2048) return false;
+  const destino = valor.trim();
+  if (destino.startsWith("/") && !destino.startsWith("//")) return true;
+  try {
+    const url = new URL(destino);
+    return url.protocol === "https:" || url.protocol === "http:";
+  } catch {
+    return false;
+  }
+}
+
 export function normalizarDestaquesHome(valor: unknown): FaixaDestaqueHome[] {
   if (!Array.isArray(valor)) return DESTAQUES_HOME_PADRAO;
   return DESTAQUES_HOME_PADRAO.map((padrao) => {
@@ -40,7 +52,7 @@ export function normalizarDestaquesHome(valor: unknown): FaixaDestaqueHome[] {
       titulo: typeof salvo.titulo === "string" ? salvo.titulo.slice(0, 120) : padrao.titulo,
       texto: typeof salvo.texto === "string" ? salvo.texto.slice(0, 1800) : padrao.texto,
       imagem: typeof salvo.imagem === "string" && salvo.imagem ? salvo.imagem : padrao.imagem,
-      destino: typeof salvo.destino === "string" && salvo.destino.startsWith("/") && !salvo.destino.startsWith("//") ? salvo.destino : padrao.destino,
+      destino: destinoDestaqueValido(salvo.destino) ? salvo.destino.trim() : padrao.destino,
     };
   });
 }
