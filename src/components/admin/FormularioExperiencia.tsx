@@ -43,13 +43,19 @@ const CATEGORIAS_VISIVEIS = new Set([
   "workshops e aulas",
 ]);
 
+function normalizarNomeCategoria(valor: string): string {
+  return valor
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/&/g, " e ")
+    .replace(/[^a-z0-9]+/gi, " ")
+    .trim()
+    .toLocaleLowerCase("pt-BR");
+}
+
 function categoriasPermitidas(categorias: Category[]): Category[] {
   return categorias.filter((categoria) => {
-    const nome = t(categoria.name as I18nField, "pt")
-      .normalize("NFD")
-      .replace(/[\\u0300-\\u036f]/g, "")
-      .trim()
-      .toLocaleLowerCase("pt-BR");
+    const nome = normalizarNomeCategoria(t(categoria.name as I18nField, "pt"));
     return CATEGORIAS_VISIVEIS.has(nome);
   });
 }
