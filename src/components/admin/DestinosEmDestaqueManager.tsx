@@ -114,8 +114,8 @@ export function DestinosEmDestaqueManager({ initialFaixas }: { initialFaixas: Fa
                 </label>
                 <label className="block">
                   <span className="mb-1.5 block text-xs font-semibold text-[#68574a]">Página aberta ao clicar em “Conheça”</span>
-                  <input value={faixa.destino} onChange={(e) => atualizar(faixa.id, "destino", e.target.value)} maxLength={300} placeholder="/experiencias/nome-da-experiencia" className="w-full rounded-xl border border-[#e1d5c5] bg-white px-4 py-3 text-sm text-[#493947] outline-none focus:border-[#a77a31]" />
-                  <span className="mt-1 block text-[11px] text-[#9a8978]">Use um endereço interno começando com /, por exemplo /destinos/egito.</span>
+                  <input type="url" value={faixa.destino} onChange={(e) => atualizar(faixa.id, "destino", e.target.value)} maxLength={2048} placeholder="https://www.neosenses.com.br/experiencias/nome" className="w-full rounded-xl border border-[#e1d5c5] bg-white px-4 py-3 text-sm text-[#493947] outline-none focus:border-[#a77a31]" />
+                  <span className="mt-1 block text-[11px] leading-5 text-[#9a8978]">Aceita link completo (https://...) de qualquer site, inclusive uma página específica de experiência, ou endereço interno começando com /.</span>
                 </label>
               </div>
             </div>
