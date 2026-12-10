@@ -9,7 +9,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { listarDestaques } from "@/lib/dal/experiences";
-import { lerImagensDoSite } from "@/lib/dal/content";
+import { lerImagensDoSite, lerConfiguracoesPublicas } from "@/lib/dal/content";
 import { listarDepoimentos } from "@/lib/dal/content";
 import { Hero, Pilares, OQueNosMove } from "@/components/home/Hero";
 import { DepoimentosHome } from "@/components/home/DepoimentosHome";
@@ -18,6 +18,7 @@ import { JornadasCarousel } from "@/components/home/JornadasCarousel";
 import { TematicosHome } from "@/components/home/TematicosHome";
 import { linkWhatsApp, t } from "@/lib/utils";
 import type { I18nField } from "@/types/models";
+import { normalizarDestaquesHome } from "@/lib/home-destaques";
 
 // A home declara o próprio canonical. Estava no layout raiz, de onde toda
 // rota que não redefinisse o herdava, e quatro páginas acabaram anunciando
@@ -29,10 +30,11 @@ export const metadata = {
 export const revalidate = 3600;
 
 export default async function HomePage() {
-  const [destaques, depoimentos, imagens] = await Promise.all([
+  const [destaques, depoimentos, imagens, configuracoes] = await Promise.all([
     listarDestaques(18),
     listarDepoimentos(6),
     lerImagensDoSite(),
+    lerConfiguracoesPublicas(),
   ]);
   const jornadasB2C = destaques.filter((experiencia) => {
     const titulo = t(experiencia.title as I18nField, "pt").toLowerCase();
@@ -45,7 +47,7 @@ export default async function HomePage() {
     <>
       <Hero imagens={imagens} />
       <Pilares imagens={imagens} />
-      <TematicosHome imagens={imagens} />
+      <TematicosHome imagens={imagens} faixas={normalizarDestaquesHome(configuracoes.home_featured_destinations)} />
       <OQueNosMove imagens={imagens} />
 
       {/* Jornadas em destaque, some quando não há nada publicado, em vez de
