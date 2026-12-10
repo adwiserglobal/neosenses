@@ -10,7 +10,7 @@ const ESTILO: Record<string, { fundo: string; gradiente: string; cta: string; la
 
 import type { FaixaDestaqueHome } from "@/lib/home-destaques";
 
-export function TematicosHome({ imagens = {}, faixas }: { imagens?: Record<string, string>; faixas: FaixaDestaqueHome[] }) {
+export function TematicosHome({ faixas }: { faixas: FaixaDestaqueHome[] }) {
   return (
     <section aria-label="Jornadas temáticas" className="bg-[#f2e8d7] py-8 md:py-12">
       <div className="mx-auto w-[min(96%,1640px)]">
@@ -19,7 +19,7 @@ export function TematicosHome({ imagens = {}, faixas }: { imagens?: Record<strin
             const estilo = ESTILO[faixa.id] ?? ESTILO.maria;
             return (
             <Link
-              key={faixa.titulo}
+              key={faixa.id}
               href={faixa.destino}
               className={`group relative isolate flex min-h-[400px] overflow-hidden ${estilo.fundo} md:min-h-[400px]`}
             >
