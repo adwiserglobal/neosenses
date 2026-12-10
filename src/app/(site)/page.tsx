@@ -27,7 +27,8 @@ export const metadata = {
   alternates: { canonical: "/" },
 };
 
-export const revalidate = 3600;
+// Os destinos em destaque são editáveis pelo painel e precisam refletir alterações imediatamente.
+export const revalidate = 0;
 
 export default async function HomePage() {
   const [destaques, depoimentos, imagens, configuracoes] = await Promise.all([
