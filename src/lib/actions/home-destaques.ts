@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { createAdminClient } from "@/lib/supabase/server";
 import { exigirPapel } from "@/lib/actions/auth";
-import { DESTAQUES_HOME_PADRAO, normalizarDestaquesHome, type FaixaDestaqueHome } from "@/lib/home-destaques";
+import { normalizarDestaquesHome, type FaixaDestaqueHome } from "@/lib/home-destaques";
 
 const BUCKET = "experience-images";
 const CHAVES = new Set(["maria", "egito", "tailandia"]);
