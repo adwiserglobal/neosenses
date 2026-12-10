@@ -37,6 +37,23 @@ const INTENCOES = [
   { valor: "historia", rotulo: "História" },
 ];
 
+const CATEGORIAS_VISIVEIS = new Set([
+  "viagens e peregrinacoes",
+  "retiros e imersoes",
+  "workshops e aulas",
+]);
+
+function categoriasPermitidas(categorias: Category[]): Category[] {
+  return categorias.filter((categoria) => {
+    const nome = t(categoria.name as I18nField, "pt")
+      .normalize("NFD")
+      .replace(/[\\u0300-\\u036f]/g, "")
+      .trim()
+      .toLocaleLowerCase("pt-BR");
+    return CATEGORIAS_VISIVEIS.has(nome);
+  });
+}
+
 const DIFICULDADES = [
   { valor: "beginner", rotulo: "Leve" },
   { valor: "intermediate", rotulo: "Moderada" },
@@ -659,7 +676,7 @@ export function FormularioExperiencia({ experiencia, categorias, destinos, desti
               className={classe("category_id")}
             >
               <option value="">—</option>
-              {categorias.map((c) => (
+              {categoriasPermitidas(categorias).map((c) => (
                 <option key={c.id} value={c.id}>
                   {t(c.name as I18nField, "pt")}
                 </option>
