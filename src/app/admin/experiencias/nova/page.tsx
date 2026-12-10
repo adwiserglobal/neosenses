@@ -14,7 +14,8 @@ import { FormularioExperiencia } from "@/components/admin/FormularioExperiencia"
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Nova experiência", robots: { index: false } };
 
-export default async function NovaExperiencia() {
+export default async function NovaExperiencia({ searchParams }: { searchParams: Promise<{ destino?: string }> }) {
+  const parametros = await searchParams;
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const chave = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
@@ -44,6 +45,7 @@ export default async function NovaExperiencia() {
       <FormularioExperiencia
         categorias={(categorias.data ?? []) as Category[]}
         destinos={(destinos.data ?? []) as unknown as DestinationWithCountry[]}
+        destinoInicialId={parametros.destino}
       />
     </div>
   );
