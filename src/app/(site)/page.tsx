@@ -47,7 +47,7 @@ export default async function HomePage() {
     <>
       <Hero imagens={imagens} />
       <Pilares imagens={imagens} />
-      <TematicosHome imagens={imagens} faixas={normalizarDestaquesHome(configuracoes.home_featured_destinations)} />
+      <TematicosHome faixas={normalizarDestaquesHome(configuracoes.home_featured_destinations)} />
       <OQueNosMove imagens={imagens} />
 
       {/* Jornadas em destaque, some quando não há nada publicado, em vez de
