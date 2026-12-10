@@ -21,6 +21,7 @@ interface Props {
   experiencia?: ExperienceWithRelations | null;
   categorias: Category[];
   destinos: DestinationWithCountry[];
+  destinoInicialId?: string;
 }
 
 /** Mesmos valores do array `intentions`, usados pelo Journey Builder. */
@@ -96,7 +97,7 @@ const LAYOUTS = [
   },
 ];
 
-export function FormularioExperiencia({ experiencia, categorias, destinos }: Props) {
+export function FormularioExperiencia({ experiencia, categorias, destinos, destinoInicialId }: Props) {
   const router = useRouter();
   const [pendente, iniciar] = useTransition();
   const [erro, setErro] = useState<string | null>(null);
@@ -676,7 +677,7 @@ export function FormularioExperiencia({ experiencia, categorias, destinos }: Pro
                 <select
                   id="destination_id"
                   name="destination_id"
-                  defaultValue={experiencia?.destination_id ?? ""}
+                  defaultValue={experiencia?.destination_id ?? destinoInicialId ?? ""}
                   className={classe("destination_id")}
                 >
                   <option value="">Selecione um destino</option>
