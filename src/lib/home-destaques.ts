@@ -55,6 +55,8 @@ export function normalizarDestaquesHome(valor: unknown): FaixaDestaqueHome[] {
       texto: typeof salvo.texto === "string" ? salvo.texto.slice(0, 1800) : padrao.texto,
       imagem: typeof salvo.imagem === "string" && salvo.imagem ? salvo.imagem : padrao.imagem,
       destino: destinoDestaqueValido(salvo.destino) ? salvo.destino.trim() : padrao.destino,
+      tipoDestino: salvo.tipoDestino === "experiencia" ? "experiencia" : "link",
+      experienciaId: typeof salvo.experienciaId === "string" ? salvo.experienciaId : undefined,
     };
   });
 }
