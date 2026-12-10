@@ -4,6 +4,8 @@ export type FaixaDestaqueHome = {
   texto: string;
   imagem: string;
   destino: string;
+  tipoDestino?: "experiencia" | "link";
+  experienciaId?: string;
 };
 
 export const DESTAQUES_HOME_PADRAO: FaixaDestaqueHome[] = [
