@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import {
   BookOpenText,
   Compass,
+  Star,
   LayoutDashboard,
   Images,
   MapPinned,
@@ -16,6 +17,7 @@ import {
 const MENU = [
   { href: "/admin", rotulo: "Visão geral", icone: LayoutDashboard },
   { href: "/admin/experiencias", rotulo: "Experiências", icone: Compass },
+  { href: "/admin/destinos-em-destaque", rotulo: "Destinos em destaque", icone: Star },
   { href: "/admin/blog", rotulo: "Blog", icone: BookOpenText },
   { href: "/admin/imagens", rotulo: "Imagens do site", icone: Images },
   { href: "/admin/destinos", rotulo: "Destinos", icone: MapPinned },
