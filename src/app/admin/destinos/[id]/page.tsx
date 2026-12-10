@@ -56,9 +56,17 @@ export default async function EditarDestino({ params }: { params: Promise<{ id: 
         <Link href="/admin/destinos" className="text-sm text-text-muted hover:text-primary-700">
           ← Destinos
         </Link>
-        <h1 className="mt-2 font-heading text-2xl text-primary-700">
-          {textoI18n(d.name) || "Destino"}
-        </h1>
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
+          <h1 className="font-heading text-2xl text-primary-700">
+            {textoI18n(d.name) || "Destino"}
+          </h1>
+          <Link
+            href={`/admin/experiencias/nova?destino=${d.id}`}
+            className="rounded-lg bg-secondary-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-secondary-700"
+          >
+            Adicionar experiência neste destino
+          </Link>
+        </div>
       </header>
 
       <FormularioDestino
