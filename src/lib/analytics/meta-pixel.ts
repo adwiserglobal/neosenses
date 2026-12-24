@@ -77,7 +77,7 @@ export function isTrackablePublicLocation(): boolean {
   // As páginas individuais de experiências podem revelar temas espirituais
   // ou religiosos pelo próprio slug. O Pixel inclui a URL pública no evento,
   // portanto esses caminhos ficam fora de todo rastreamento do navegador.
-  if (path.startsWith("/experiencias/")) return false;
+  if (path.startsWith("/experiencias/") || path.startsWith("/blog/")) return false;
 
   if (
     path === "/roteiro" ||
