@@ -240,6 +240,13 @@ export function Footer() {
             <Link href="/legal/termos" prefetch className="transition-colors hover:text-secondary-500">
               Termos de Uso
             </Link>
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event("neosenses:open-cookie-settings"))}
+              className="transition-colors hover:text-secondary-500"
+            >
+              Preferências de cookies
+            </button>
           </div>
         </div>
       </div>
