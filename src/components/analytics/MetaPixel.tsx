@@ -57,20 +57,21 @@ function MetaPixelGranted({ pathname }: { pathname: string }) {
     if (!isTrackablePublicLocation()) return;
     if (lastPageRef.current === pathname) return;
 
-    lastPageRef.current = pathname;
-    trackMetaEvent("PageView");
-
-    // A regra de privacidade em isTrackablePublicLocation() exclui páginas
-    // individuais de experiências, porque o Pixel transmite a URL acessada.
-    if (pathname.startsWith("/experiencias/")) {
-      const experienciaId = idDaExperienciaAtual();
-      if (experienciaId) {
-        trackMetaEvent("ViewContent", {
-          content_ids: [`experience_${experienciaId}`],
-          content_type: "experience",
-        });
-      }
+    // A primeira visualização é enviada junto da inicialização do Pixel.
+    // Este marcador evita duplicidade quando o efeito do App Router roda.
+    if (window.__neosensesMetaPixelLastPage === pathname) {
+      lastPageRef.current = pathname;
+      return;
     }
+
+    if (trackMetaEvent("PageView")) {
+      lastPageRef.current = pathname;
+      window.__neosensesMetaPixelLastPage = pathname;
+    }
+
+    // As páginas individuais de experiências são excluídas para que a URL
+    // não revele temas espirituais ou religiosos à Meta. ViewContent fica
+    // desativado até existir um identificador e URL não sensíveis.
   }, [pathname, scriptReady]);
 
   useEffect(() => {
@@ -140,9 +141,13 @@ function MetaPixelGranted({ pathname }: { pathname: string }) {
       t.src=v;s=b.getElementsByTagName(e)[0];
       s.parentNode.insertBefore(t,s)}(window, document,'script',
       'https://connect.facebook.net/en_US/fbevents.js');
-      fbq('consent','revoke');
-      fbq('set','autoConfig',false,'${PIXEL_ID}');
-      fbq('init','${PIXEL_ID}');`}
+      if (document.cookie.split(';').some(function(c){return c.trim()==='neosenses_marketing_consent=granted'})) {
+        fbq('consent','grant');
+        fbq('set','autoConfig',false,'${PIXEL_ID}');
+        fbq('init','${PIXEL_ID}');
+        fbq('track','PageView');
+        window.__neosensesMetaPixelLastPage = window.location.pathname;
+      }`}
     </Script>
   );
 }
