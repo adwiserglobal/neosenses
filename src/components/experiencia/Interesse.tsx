@@ -14,6 +14,7 @@
 
 import { useState, useTransition } from "react";
 import { registrarInteresse } from "@/lib/actions/forms";
+import { trackMetaEvent } from "@/lib/analytics/meta-pixel";
 import type { ExperienceDate } from "@/types/models";
 
 interface Props {
@@ -76,6 +77,10 @@ export function Interesse({ experienciaId, titulo, datas }: Props) {
           setErro(r.error ?? "Não foi possível registrar agora.");
           setCampoComErro(r.campo ?? null);
           return;
+        }
+        // A resposta de sucesso do honeypot não representa um lead real.
+        if (!String(dados.get("site") ?? "").trim()) {
+          trackMetaEvent("Lead", { content_ids: [`experience_${experienciaId}`] });
         }
         setEnviado({ espera: r.listaDeEspera ?? false });
       } catch (err) {
