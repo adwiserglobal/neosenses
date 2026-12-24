@@ -75,7 +75,10 @@ function MetaPixelGranted({ pathname }: { pathname: string }) {
   }, [pathname, scriptReady]);
 
   useEffect(() => {
-    if (!scriptReady || readMarketingConsent() !== "granted") return;
+    // O listener é instalado assim que o consentimento existe. A flag de
+    // prontidão é definida no próprio bootstrap do Pixel, sem depender do
+    // callback onReady do next/script.
+    if (readMarketingConsent() !== "granted" || !isProductionTrackingHost()) return;
 
     const handleClick = (event: MouseEvent) => {
       const target = event.target;
@@ -145,6 +148,7 @@ function MetaPixelGranted({ pathname }: { pathname: string }) {
         fbq('consent','grant');
         fbq('set','autoConfig',false,'${PIXEL_ID}');
         fbq('init','${PIXEL_ID}');
+        window.__neosensesMetaPixelReady = true;
         fbq('track','PageView');
         window.__neosensesMetaPixelLastPage = window.location.pathname;
       }`}
