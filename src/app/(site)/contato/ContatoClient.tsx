@@ -19,6 +19,7 @@ import {
   Phone,
 } from "lucide-react";
 import { enviarContato } from "@/lib/actions/forms";
+import { trackMetaEvent } from "@/lib/analytics/meta-pixel";
 import { linkWhatsApp } from "@/lib/utils";
 import { Capa } from "@/components/templates/base";
 
@@ -75,6 +76,8 @@ export default function ContatoPage() {
       });
 
       if (r.success) {
+        // O honeypot pode receber sucesso silencioso, sem gravar um lead.
+        if (!String(dados.get("website") ?? "").trim()) trackMetaEvent("Lead");
         setEstado("enviado");
         return;
       }
