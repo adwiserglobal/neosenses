@@ -1,39 +1,35 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import {
   MARKETING_CONSENT_EVENT,
   OPEN_COOKIE_SETTINGS_EVENT,
   readMarketingConsent,
   saveMarketingConsent,
+  serverMarketingConsentSnapshot,
+  subscribeMarketingConsent,
 } from "@/lib/analytics/meta-pixel";
 
 export function CookieConsent() {
-  const [visible, setVisible] = useState(false);
-  const [current, setCurrent] = useState<"granted" | "denied" | null>(null);
+  const consent = useSyncExternalStore(
+    subscribeMarketingConsent,
+    readMarketingConsent,
+    serverMarketingConsentSnapshot
+  );
+  const [settingsOpen, setSettingsOpen] = useState(false);
 
   useEffect(() => {
-    const saved = readMarketingConsent();
-    setCurrent(saved);
-    setVisible(saved === null);
-
-    const openSettings = () => setVisible(true);
-    const syncChoice = () => setCurrent(readMarketingConsent());
-
+    const openSettings = () => setSettingsOpen(true);
     window.addEventListener(OPEN_COOKIE_SETTINGS_EVENT, openSettings);
-    window.addEventListener(MARKETING_CONSENT_EVENT, syncChoice);
-    return () => {
-      window.removeEventListener(OPEN_COOKIE_SETTINGS_EVENT, openSettings);
-      window.removeEventListener(MARKETING_CONSENT_EVENT, syncChoice);
-    };
+    return () => window.removeEventListener(OPEN_COOKIE_SETTINGS_EVENT, openSettings);
   }, []);
 
   function escolher(consentimento: "granted" | "denied") {
     saveMarketingConsent(consentimento);
-    setCurrent(consentimento);
-    setVisible(false);
+    setSettingsOpen(false);
   }
 
+  const visible = consent === null || settingsOpen;
   if (!visible) return null;
 
   return (
@@ -75,11 +71,6 @@ export function CookieConsent() {
           </button>
         </div>
       </div>
-      {current && (
-        <p className="mt-2 text-[11px] text-text-muted">
-          Preferência atual: {current === "granted" ? "marketing autorizado" : "marketing recusado"}.
-        </p>
-      )}
     </section>
   );
 }
