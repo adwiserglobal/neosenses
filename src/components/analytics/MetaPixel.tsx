@@ -152,6 +152,7 @@ export function MetaPixel() {
       s.parentNode.insertBefore(t,s)}(window, document,'script',
       'https://connect.facebook.net/en_US/fbevents.js');
       fbq('consent','revoke');
+      fbq('set','autoConfig',false,'${PIXEL_ID}');
       fbq('init','${PIXEL_ID}');`}
     </Script>
   );
