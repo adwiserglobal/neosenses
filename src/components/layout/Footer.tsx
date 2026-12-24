@@ -4,6 +4,7 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import { Newsletter } from "./Newsletter";
 import { Suspense } from "react";
 import { lerConfiguracoesPublicas } from "@/lib/dal/content";
+import { CookiePreferencesButton } from "@/components/analytics/CookiePreferencesButton";
 
 const linksDeExperiencia = [
   { label: "Todas as jornadas", href: "/experiencias" },
@@ -240,13 +241,7 @@ export function Footer() {
             <Link href="/legal/termos" prefetch className="transition-colors hover:text-secondary-500">
               Termos de Uso
             </Link>
-            <button
-              type="button"
-              onClick={() => window.dispatchEvent(new Event("neosenses:open-cookie-settings"))}
-              className="transition-colors hover:text-secondary-500"
-            >
-              Preferências de cookies
-            </button>
+            <CookiePreferencesButton />
           </div>
         </div>
       </div>
