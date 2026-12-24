@@ -12,6 +12,8 @@ import { Footer } from "@/components/layout/Footer";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { AIConcierge } from "@/components/ui/AIConcierge";
 import { ConciergeMonkLauncher } from "@/components/ui/ConciergeMonkLauncher";
+import { MetaPixel } from "@/components/analytics/MetaPixel";
+import { CookieConsent } from "@/components/analytics/CookieConsent";
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -33,6 +35,8 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <WhatsAppButton />
       <AIConcierge />
       <ConciergeMonkLauncher />
+      <MetaPixel />
+      <CookieConsent />
     </>
   );
 }
