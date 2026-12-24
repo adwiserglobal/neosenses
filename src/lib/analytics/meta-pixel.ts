@@ -19,6 +19,7 @@ declare global {
     fbq?: (...args: unknown[]) => void;
     _fbq?: (...args: unknown[]) => void;
     __neosensesMetaPixelReady?: boolean;
+    __neosensesMetaPixelLastPage?: string | null;
   }
 }
 
@@ -152,6 +153,7 @@ export function revokeMetaPixelAndClearCookies() {
     window.fbq("consent", "revoke");
   }
   window.__neosensesMetaPixelReady = false;
+  window.__neosensesMetaPixelLastPage = null;
 
   const names = ["_fbp", "_fbc"];
   const domains = ["", "; domain=neosenses.com.br", "; domain=.neosenses.com.br"];
