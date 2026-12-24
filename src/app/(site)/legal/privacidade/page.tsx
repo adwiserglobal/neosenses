@@ -57,7 +57,7 @@ export default async function PrivacidadePage() {
               <><strong className="font-medium text-primary-700">Montador de roteiro:</strong> as respostas do questionário e o roteiro gerado, que fica disponível por um endereço pessoal.</>,
               <><strong className="font-medium text-primary-700">WhatsApp:</strong> a conversa acontece na plataforma do WhatsApp, fora do nosso site, e segue as regras dela.</>,
               <><strong className="font-medium text-primary-700">Dados técnicos:</strong> usamos temporariamente o endereço IP para limitar envios abusivos e proteger os formulários e o chat.</>,
-              <><strong className="font-medium text-primary-700">Medição de marketing, se autorizada:</strong> o Pixel da Meta recebe eventos técnicos de navegação e interação, identificadores aleatórios de experiências, identificadores de navegador e informações técnicas como endereço IP, navegador e página pública acessada. Não enviamos nomes, e-mails, telefones, mensagens, conteúdo de formulários ou números de WhatsApp.</>,
+              <><strong className="font-medium text-primary-700">Medição de marketing, se autorizada:</strong> o Pixel da Meta recebe eventos técnicos em páginas públicas não sensíveis, identificadores de navegador e informações técnicas como endereço IP, navegador e endereço da página acessada. Não enviamos nomes, e-mails, telefones, mensagens, conteúdo de formulários ou números de WhatsApp.</>,
             ]}
           />
         </>
@@ -135,16 +135,22 @@ export default async function PrivacidadePage() {
             Se você recusar, o Pixel não é carregado e os eventos de marketing não são enviados.
           </Texto>
           <Texto>
-            Com a autorização, o Pixel pode registrar PageView, ViewContent, Contact, Lead e
-            InitiateCheckout. Usamos identificadores técnicos neutros para experiências e posições
-            genéricas dos botões. Não enviamos dados digitados em formulários, mensagens, nomes,
-            telefones ou e-mails.
+            Com a autorização, o Pixel registra PageView, Contact e Lead nas páginas públicas
+            habilitadas. Não enviamos dados digitados em formulários, mensagens, nomes, telefones,
+            e-mails ou números de WhatsApp.
           </Texto>
           <Texto>
             O Pixel pode receber automaticamente o endereço da página pública e informações técnicas
-            do navegador ao registrar um evento. Por isso, não disparamos eventos em páginas com
-            parâmetros na URL nem em páginas pessoais de roteiros salvos com token. As páginas
-            públicas de experiências continuam identificáveis pelo endereço público acessado.
+            do navegador ao registrar um evento. Para reduzir o risco de inferir crenças ou interesses
+            sensíveis, não enviamos eventos nas páginas individuais de experiências. Também não
+            disparamos eventos em páginas com parâmetros na URL nem em páginas pessoais de roteiros
+            salvos com token.
+          </Texto>
+          <Texto>
+            O evento ViewContent foi deixado desativado nas páginas individuais por esse motivo.
+            InitiateCheckout e Purchase não são enviados pelo site: as reservas e pagamentos ocorrem
+            em uma plataforma externa, que precisará receber sua própria integração para confirmar
+            o início real de um checkout e um pagamento aprovado.
           </Texto>
           <Texto>
             Você pode recusar ou revogar a autorização a qualquer momento em “Preferências de cookies”,
