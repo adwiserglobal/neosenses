@@ -1,14 +1,15 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Script from "next/script";
 import { usePathname } from "next/navigation";
 import {
   isProductionTrackingHost,
   isTrackablePublicLocation,
-  MARKETING_CONSENT_EVENT,
   readMarketingConsent,
   revokeMetaPixelAndClearCookies,
+  serverMarketingConsentSnapshot,
+  subscribeMarketingConsent,
   trackMetaEvent,
 } from "@/lib/analytics/meta-pixel";
 
@@ -32,37 +33,35 @@ function posicaoDoContato(anchor: HTMLAnchorElement, experienciaId: string | nul
 
 export function MetaPixel() {
   const pathname = usePathname();
-  const [consent, setConsent] = useState<"granted" | "denied" | null>(null);
-  const [hostAllowed, setHostAllowed] = useState(false);
+  const consent = useSyncExternalStore(
+    subscribeMarketingConsent,
+    readMarketingConsent,
+    serverMarketingConsentSnapshot
+  );
+  const hostAllowed = typeof window !== "undefined" && isProductionTrackingHost();
+
+  if (!PIXEL_ID || !hostAllowed || consent !== "granted") return null;
+  return <MetaPixelGranted pathname={pathname} />;
+}
+
+function MetaPixelGranted({ pathname }: { pathname: string }) {
   const [scriptReady, setScriptReady] = useState(false);
   const lastPageRef = useRef<string | null>(null);
 
-  useEffect(() => {
-    setConsent(readMarketingConsent());
-    setHostAllowed(isProductionTrackingHost());
-
-    const syncConsent = () => {
-      const next = readMarketingConsent();
-      setConsent(next);
-      if (next !== "granted") {
-        setScriptReady(false);
-        lastPageRef.current = null;
-        revokeMetaPixelAndClearCookies();
-      }
-    };
-
-    window.addEventListener(MARKETING_CONSENT_EVENT, syncConsent);
-    return () => window.removeEventListener(MARKETING_CONSENT_EVENT, syncConsent);
-  }, []);
+  // O componente só existe enquanto há consentimento. Ao revogar, o unmount
+  // interrompe o envio e limpa os cookies do Pixel que pertencem ao domínio.
+  useEffect(() => () => revokeMetaPixelAndClearCookies(), []);
 
   useEffect(() => {
-    if (!scriptReady || consent !== "granted" || !PIXEL_ID || !hostAllowed) return;
+    if (!scriptReady || readMarketingConsent() !== "granted") return;
     if (!isTrackablePublicLocation()) return;
     if (lastPageRef.current === pathname) return;
 
     lastPageRef.current = pathname;
     trackMetaEvent("PageView");
 
+    // A regra de privacidade em isTrackablePublicLocation() exclui páginas
+    // individuais de experiências, porque o Pixel transmite a URL acessada.
     if (pathname.startsWith("/experiencias/")) {
       const experienciaId = idDaExperienciaAtual();
       if (experienciaId) {
@@ -72,10 +71,10 @@ export function MetaPixel() {
         });
       }
     }
-  }, [pathname, scriptReady, consent, hostAllowed]);
+  }, [pathname, scriptReady]);
 
   useEffect(() => {
-    if (!scriptReady || consent !== "granted" || !PIXEL_ID || !hostAllowed) return;
+    if (!scriptReady || readMarketingConsent() !== "granted") return;
 
     const handleClick = (event: MouseEvent) => {
       const target = event.target;
@@ -100,19 +99,16 @@ export function MetaPixel() {
           button_position: posicaoDoContato(anchor, experienciaId),
           ...(experienciaId ? { content_ids: [`experience_${experienciaId}`] } : {}),
         });
-        return;
       }
 
-      // O site encaminha a pessoa para a SuaReservaOnline. O clique no link
-      // não comprova que o checkout começou, então não disparamos
-      // InitiateCheckout aqui. Esse evento precisa ser integrado na plataforma externa.
+      // A transferência para a SuaReservaOnline não comprova que a pessoa
+      // iniciou o checkout. O evento deve ser instalado na etapa real da
+      // plataforma externa, não no clique de saída deste site.
     };
 
     document.addEventListener("click", handleClick, true);
     return () => document.removeEventListener("click", handleClick, true);
-  }, [scriptReady, consent, hostAllowed]);
-
-  if (!PIXEL_ID || !hostAllowed || consent !== "granted") return null;
+  }, [scriptReady]);
 
   return (
     <Script
