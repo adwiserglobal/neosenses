@@ -57,6 +57,7 @@ export default async function PrivacidadePage() {
               <><strong className="font-medium text-primary-700">Montador de roteiro:</strong> as respostas do questionário e o roteiro gerado, que fica disponível por um endereço pessoal.</>,
               <><strong className="font-medium text-primary-700">WhatsApp:</strong> a conversa acontece na plataforma do WhatsApp, fora do nosso site, e segue as regras dela.</>,
               <><strong className="font-medium text-primary-700">Dados técnicos:</strong> usamos temporariamente o endereço IP para limitar envios abusivos e proteger os formulários e o chat.</>,
+              <><strong className="font-medium text-primary-700">Medição de marketing, se autorizada:</strong> o Pixel da Meta recebe eventos técnicos de navegação e interação, identificadores aleatórios de experiências, identificadores de navegador e informações técnicas como endereço IP, navegador e página pública acessada. Não enviamos nomes, e-mails, telefones, mensagens, conteúdo de formulários ou números de WhatsApp.</>,
             ]}
           />
         </>
@@ -73,6 +74,7 @@ export default async function PrivacidadePage() {
             "Enviar novidades, somente a quem se inscreveu na newsletter.",
             "Montar roteiros e atender você pelo Concierge.",
             "Melhorar o site, o Concierge e o atendimento.",
+            "Medir visitas e interações com anúncios da Meta, somente quando você autorizar cookies de marketing.",
             "Proteger o site contra spam, abuso e uso indevido.",
             "Cumprir obrigações legais e, quando você contratar uma jornada, executar o serviço.",
           ]}
@@ -106,10 +108,15 @@ export default async function PrivacidadePage() {
       titulo: "Com quem compartilhamos",
       conteudo: (
         <>
-          <Texto>Não vendemos seus dados e não os compartilhamos para fins de marketing de terceiros. Eles podem ser tratados por:</Texto>
+          <Texto>
+            Não vendemos seus dados. Quando você autoriza cookies de marketing, compartilhamos
+            eventos de navegação e interação com a Meta Platforms para medir resultados e melhorar
+            a distribuição dos nossos anúncios. Outros operadores podem tratar dados para:
+          </Texto>
           <Lista
             itens={[
-              "Empresas que nos prestam serviço de tecnologia: hospedagem do site, banco de dados em nuvem, envio de e-mails e provedores de IA.",
+              "Hospedagem do site, banco de dados em nuvem, envio de e-mails e provedores de IA.",
+              "Medição de anúncios: Meta Platforms, somente após sua autorização de marketing.",
               "Parceiros operacionais da jornada (hotéis, guias e condutores locais), apenas o necessário para executar o serviço que você contratou.",
               "Autoridades, quando a lei exigir.",
             ]}
@@ -121,12 +128,42 @@ export default async function PrivacidadePage() {
       id: "cookies",
       titulo: "Cookies",
       conteudo: (
-        <Texto>
-          O site usa apenas cookies essenciais ao seu funcionamento, como o de sessão da área
-          restrita da equipe. No momento, não usamos cookies de publicidade nem ferramentas de
-          análise de terceiros. Se isso mudar, atualizaremos esta política e pediremos seu
-          consentimento quando a lei exigir.
-        </Texto>
+        <>
+          <Texto>
+            Usamos cookies essenciais para manter o site e a área interna funcionando. O Pixel da
+            Meta só é carregado depois que você escolhe “Aceitar marketing” na faixa de consentimento.
+            Se você recusar, o Pixel não é carregado e os eventos de marketing não são enviados.
+          </Texto>
+          <Texto>
+            Com a autorização, o Pixel pode registrar PageView, ViewContent, Contact, Lead e
+            InitiateCheckout. Usamos identificadores técnicos neutros para experiências e posições
+            genéricas dos botões. Não enviamos dados digitados em formulários, mensagens, nomes,
+            telefones ou e-mails.
+          </Texto>
+          <Texto>
+            O Pixel pode receber automaticamente o endereço da página pública e informações técnicas
+            do navegador ao registrar um evento. Por isso, não disparamos eventos em páginas com
+            parâmetros na URL nem em páginas pessoais de roteiros salvos com token. As páginas
+            públicas de experiências continuam identificáveis pelo endereço público acessado.
+          </Texto>
+          <Texto>
+            Você pode recusar ou revogar a autorização a qualquer momento em “Preferências de cookies”,
+            no rodapé. Ao revogar, interrompemos novos eventos e removemos os cookies de navegador do
+            Pixel que conseguimos controlar no domínio. A Meta também trata os dados conforme sua
+            própria política de privacidade.
+          </Texto>
+          <Texto>
+            Saiba mais na{" "}
+            <a
+              href="https://www.facebook.com/privacy/policy/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-primary-700 underline underline-offset-4"
+            >
+              Política de Privacidade da Meta
+            </a>.
+          </Texto>
+        </>
       ),
     },
     {
