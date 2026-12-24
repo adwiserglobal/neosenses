@@ -103,21 +103,9 @@ export function MetaPixel() {
         return;
       }
 
-      // O único destino de reserva configurado no site. O clique inicia a
-      // passagem para a plataforma externa; a etapa e a compra real precisam
-      // ser medidas dentro dela.
-      const reservaExterna =
-        url.protocol === "https:" &&
-        (url.hostname === "neosenses.suareservaonline.com.br" ||
-          url.hostname.endsWith(".suareservaonline.com.br"));
-
-      if (reservaExterna && experienciaId) {
-        trackMetaEvent("InitiateCheckout", {
-          content_ids: [`experience_${experienciaId}`],
-          content_type: "experience",
-          button_position: "experience_booking",
-        });
-      }
+      // O site encaminha a pessoa para a SuaReservaOnline. O clique no link
+      // não comprova que o checkout começou, então não disparamos
+      // InitiateCheckout aqui. Esse evento precisa ser integrado na plataforma externa.
     };
 
     document.addEventListener("click", handleClick, true);
