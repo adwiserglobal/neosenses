@@ -142,9 +142,9 @@ export default async function PrivacidadePage() {
           <Texto>
             O Pixel pode receber automaticamente o endereço da página pública e informações técnicas
             do navegador ao registrar um evento. Para reduzir o risco de inferir crenças ou interesses
-            sensíveis, não enviamos eventos nas páginas individuais de experiências. Também não
-            disparamos eventos em páginas com parâmetros na URL nem em páginas pessoais de roteiros
-            salvos com token.
+            sensíveis, não carregamos o Pixel nem enviamos eventos nas páginas individuais de experiências
+            ou artigos do blog. Também não carregamos o Pixel em páginas com parâmetros na URL nem em
+            páginas pessoais de roteiros salvos com token.
           </Texto>
           <Texto>
             O evento ViewContent foi deixado desativado nas páginas individuais por esse motivo.
