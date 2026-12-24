@@ -197,14 +197,16 @@ export default async function ExperienciaPage({ params }: Props) {
         ])}
       />
 
-      <PaginaDaExperiencia
-        dados={dados}
-        experiencia={experiencia}
-        guias={guias}
-        relacionadas={relacionadas}
-        urlReservas={urlReservas}
-        rotuloReservas={rotuloReservas}
-      />
+      <div data-meta-experience-id={experiencia.id}>
+        <PaginaDaExperiencia
+          dados={dados}
+          experiencia={experiencia}
+          guias={guias}
+          relacionadas={relacionadas}
+          urlReservas={urlReservas}
+          rotuloReservas={rotuloReservas}
+        />
+      </div>
     </>
   );
 }
