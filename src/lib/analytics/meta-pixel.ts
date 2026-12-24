@@ -40,6 +40,16 @@ export function readMarketingConsent(): MarketingConsent {
   return value === "granted" || value === "denied" ? value : null;
 }
 
+export function subscribeMarketingConsent(onChange: () => void) {
+  if (typeof window === "undefined") return () => undefined;
+  window.addEventListener(MARKETING_CONSENT_EVENT, onChange);
+  return () => window.removeEventListener(MARKETING_CONSENT_EVENT, onChange);
+}
+
+export function serverMarketingConsentSnapshot(): undefined {
+  return undefined;
+}
+
 export function saveMarketingConsent(consent: Exclude<MarketingConsent, null>) {
   if (typeof document === "undefined") return;
   const secure = window.location.protocol === "https:" ? "; Secure" : "";
