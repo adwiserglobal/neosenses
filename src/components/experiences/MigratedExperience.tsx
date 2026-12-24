@@ -19,11 +19,18 @@ function whatsapp(title: string) {
 }
 
 export function MigratedExperiencePage({ experience }: { experience: MigratedExperience }) {
+  const idsNeutros: Record<string, string> = {
+    "tailandia-iluminada": "legacy_exp_001",
+    "caminho-de-maria-madalena": "legacy_exp_002",
+    "india-milenar": "legacy_exp_003",
+    "machu-picchu-xamanico": "legacy_exp_004",
+  };
+  const idNeutro = idsNeutros[experience.slug] ?? "legacy_exp_000";
   const whatsappUrl = whatsapp(experience.title);
   const firstPhoto = experience.photos.find((photo) => photo !== experience.hero) ?? experience.hero;
 
   return (
-    <>
+    <div data-meta-experience-id={idNeutro}>
       <Capa
         chapeu={experience.kicker}
         titulo={experience.title}
@@ -181,7 +188,7 @@ export function MigratedExperiencePage({ experience }: { experience: MigratedExp
           </a>
         </div>
       </Faixa>
-    </>
+    </div>
   );
 }
 
