@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
+import { Cookie } from "lucide-react";
 import {
    OPEN_COOKIE_SETTINGS_EVENT,
   readMarketingConsent,
@@ -39,7 +40,10 @@ export function CookieConsent() {
     >
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div className="max-w-2xl">
-          <p className="text-sm font-semibold text-primary-800">Sua privacidade importa</p>
+          <div className="flex items-center gap-2">
+            <Cookie className="h-5 w-5 shrink-0 text-secondary-600" aria-hidden="true" />
+            <p className="text-sm font-semibold text-primary-800">Sua privacidade importa</p>
+          </div>
           <p className="mt-1 text-xs leading-relaxed text-text-muted sm:text-sm">
             Usamos cookies essenciais para o funcionamento do site. Com sua autorização,
             também usamos cookies de marketing da Meta para medir visitas e interações e
@@ -59,14 +63,14 @@ export function CookieConsent() {
             onClick={() => escolher("denied")}
             className="rounded-lg border border-border bg-white px-4 py-2.5 text-sm font-medium text-primary-800 transition hover:bg-warm-gray/60"
           >
-            Recusar marketing
+            Recusar cookies
           </button>
           <button
             type="button"
             onClick={() => escolher("granted")}
             className="rounded-lg bg-primary-800 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-primary-700"
           >
-            Aceitar marketing
+            Aceitar cookies
           </button>
         </div>
       </div>
