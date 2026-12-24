@@ -2,8 +2,7 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import {
-  MARKETING_CONSENT_EVENT,
-  OPEN_COOKIE_SETTINGS_EVENT,
+   OPEN_COOKIE_SETTINGS_EVENT,
   readMarketingConsent,
   saveMarketingConsent,
   serverMarketingConsentSnapshot,
