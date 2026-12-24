@@ -110,6 +110,11 @@ function MetaPixelGranted({ pathname }: { pathname: string }) {
     return () => document.removeEventListener("click", handleClick, true);
   }, [scriptReady]);
 
+  // Não carregar a biblioteca em páginas com conteúdo individual de
+  // experiência/artigo ou URL com query string. A Meta recebe a URL pública
+  // associada aos eventos do Pixel.
+  if (!isTrackablePublicLocation()) return null;
+
   return (
     <Script
       id="neosenses-meta-pixel"
